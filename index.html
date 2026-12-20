@@ -69,14 +69,12 @@
       border-color: rgba(184, 168, 138, 0.28);
       color: #F5F0E6;
     }
-    /* افکت بافت کاغذی بسیار لطیف برای بخش‌های کرمی */
     .paper-border {
       border: 1px solid rgba(17, 17, 17, 0.12);
     }
     body.dark-theme .paper-border {
       border: 1px solid rgba(245, 240, 230, 0.14);
     }
-    /* استایل اسکرول‌بار مینیمال */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -91,17 +89,8 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(140, 125, 101, 0.7);
     }
-    /* حالت نمایش خط کتابی */
     .book-cover-spine {
       box-shadow: inset -6px 0 12px rgba(0, 0, 0, 0.25);
-    }
-    .reader-dialogue {
-      line-height: 2.05;
-    }
-    .reader-stage {
-      font-style: italic;
-      opacity: 0.78;
-      line-height: 1.9;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
@@ -117,7 +106,6 @@
   <!-- نوار ناوبری بالایی -->
   <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md text-cream border-b border-gold/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- برند و لوگو -->
       <a href="#top" class="flex items-center gap-3 group" onclick="closeAllOverlays()">
         <div class="w-10 h-10 rounded-lg border border-gold/50 bg-charcoal flex items-center justify-center group-hover:border-cream transition">
           <svg class="w-5 h-5 text-gold group-hover:text-cream transition" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -130,15 +118,12 @@
         </div>
       </a>
 
-      <!-- لینک‌های ناوبری دسکتاپ -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream/85">
         <a href="#library" class="hover:text-gold transition">کتابخانه</a>
         <a href="#about" class="hover:text-gold transition">درباره پروژه</a>
       </nav>
 
-      <!-- دکمه‌های کنترلی -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- تغییر تم کرمی / شب -->
         <button id="themeToggleBtn" type="button" title="تغییر تم"
           class="p-2.5 rounded-lg border border-gold/30 text-cream/85 hover:text-gold hover:border-gold transition flex items-center gap-1.5 text-xs">
           <span id="themeIcon">
@@ -149,7 +134,6 @@
           <span class="hidden sm:inline" id="themeLabel">حالت شب</span>
         </button>
 
-        <!-- دکمه افزودن اثر جدید -->
         <button id="openPublishBtn" type="button"
           class="px-3.5 sm:px-4 py-2.5 rounded-lg bg-cream text-obsidian hover:bg-ivory font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
           <span>+</span>
@@ -159,16 +143,14 @@
     </div>
   </header>
 
-  <!-- بخش هیرو (بوم سیاه مینیمال با تایپوگرافی کرمی) -->
+  <!-- بخش هیرو -->
   <section id="top" class="bg-obsidian text-cream border-b border-gold/20 relative overflow-hidden">
-    <!-- خطوط تزئینی بسیار محو -->
     <div class="absolute inset-0 pointer-events-none opacity-15"
       style="background-image: linear-gradient(to left, rgba(184,168,138,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(184,168,138,0.12) 1px, transparent 1px); background-size: 64px 64px;">
     </div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- ستون معرفی برند -->
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/35 text-gold text-xs tracking-wide">
             <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
@@ -185,7 +167,7 @@
           </h1>
 
           <p class="text-cream/75 text-sm sm:text-base leading-8 max-w-xl font-light">
-            فضایی آرام، مینیمال و بی‌حاشیه برای انتشار، نگهداری و مطالعه آثار ادبی. هر اثر پیش از انتشار، با دقت ویراستاری، روان‌پردازی و بازنویسی می‌شود تا طعم واقعی متن اصلی حفظ شود.
+            فضایی آرام، مینیمال و بی‌حاشیه برای انتشار، نگهداری و دریافت فایل PDF آثار ادبی. هر اثر پیش از انتشار، با دقت ویراستاری، روان‌پردازی و بازنویسی می‌شود تا طعم واقعی متن اصلی حفظ شود.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -193,14 +175,14 @@
               class="px-6 py-3 rounded-lg bg-cream text-obsidian hover:bg-ivory font-semibold text-sm transition">
               مشاهده کتابخانه
             </a>
-            <button type="button" onclick="openReader('dumb-waiter')"
+            <a href="./the-dumb-waiter.pdf" target="_blank" rel="noopener noreferrer"
               class="px-6 py-3 rounded-lg border border-gold/45 text-cream hover:border-cream hover:text-cream text-sm transition">
-              مطالعه «بالابر غذا»
-            </button>
+              باز کردن PDF «بالابر غذا»
+            </a>
           </div>
         </div>
 
-        <!-- ستون کارت اثر ویژه (بالابر غذا) -->
+        <!-- کارت اثر ویژه -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl border border-gold/30 bg-charcoal/95 p-5 sm:p-6 shadow-2xl">
             <div class="flex items-center justify-between text-[11px] text-gold mb-4 pb-3 border-b border-gold/20">
@@ -209,7 +191,6 @@
             </div>
 
             <div class="flex gap-5 items-stretch">
-              <!-- جلد تایپوگرافیک مینیمال -->
               <div class="w-28 sm:w-32 shrink-0 rounded-lg bg-cream text-obsidian p-3.5 flex flex-col justify-between book-cover-spine border border-gold/40">
                 <div class="text-[9px] font-serif uppercase tracking-widest text-taupe text-center" dir="ltr">Harold Pinter</div>
                 <div class="text-center my-4">
@@ -220,7 +201,6 @@
                 <div class="text-[8px] text-center text-taupe border-t border-obsidian/15 pt-1.5">Amir.sh</div>
               </div>
 
-              <!-- اطلاعات اثر -->
               <div class="flex flex-col justify-between flex-1">
                 <div class="space-y-2">
                   <h2 class="text-xl font-bold text-cream">بالابر غذا</h2>
@@ -244,10 +224,10 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-gold/20">
-              <button type="button" onclick="openReader('dumb-waiter')"
-                class="py-2.5 rounded-lg bg-cream text-obsidian hover:bg-ivory text-xs font-semibold transition">
-                مطالعه آنلاین
-              </button>
+              <a href="./the-dumb-waiter.pdf" download="بالابر-غذا-هارولد-پینتر.pdf"
+                class="py-2.5 rounded-lg bg-cream text-obsidian hover:bg-ivory text-xs font-semibold transition text-center">
+                دانلود PDF
+              </a>
               <button type="button" onclick="openDetail('dumb-waiter')"
                 class="py-2.5 rounded-lg border border-gold/35 text-cream hover:border-cream text-xs transition">
                 جزئیات اثر
@@ -266,11 +246,10 @@
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">کتابخانه آثار</h2>
           <p class="text-sm text-muted-custom text-taupe mt-2">
-            مجموعه نمایشنامه‌ها، داستان‌ها و متون منتشرشده در AI Bookverse
+            مجموعه نمایشنامه‌ها، داستان‌ها و متون منتشرشده در AI Bookverse (دریافت مستقیم فایل PDF)
           </p>
         </div>
 
-        <!-- نوار جستجو -->
         <div class="w-full md:w-80 relative">
           <input id="searchInput" type="text" placeholder="جستجو در عنوان، نویسنده یا مترجم..."
             class="input-custom w-full pl-4 pr-10 py-2.5 rounded-xl bg-ivory/60 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian transition" />
@@ -280,17 +259,10 @@
         </div>
       </div>
 
-      <!-- فیلتر دسته‌بندی‌ها -->
-      <div class="flex flex-wrap items-center gap-2 py-6" id="categoryFilters">
-        <!-- با جاوااسکریپت پر می‌شود -->
-      </div>
+      <div class="flex flex-wrap items-center gap-2 py-6" id="categoryFilters"></div>
 
-      <!-- گرید کارت‌های کتاب -->
-      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-2">
-        <!-- با جاوااسکریپت پر می‌شود -->
-      </div>
+      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-2"></div>
 
-      <!-- پیام در صورت نبود نتیجه -->
       <div id="emptyState" class="hidden text-center py-16 surface-card rounded-2xl paper-border mt-4">
         <p class="text-base font-medium">اثری با این مشخصات یافت نشد.</p>
         <p class="text-sm text-taupe mt-2">می‌توانید فیلترها را تغییر دهید یا اثر جدیدی منتشر کنید.</p>
@@ -303,14 +275,14 @@
         <span class="font-serif text-sm tracking-widest uppercase text-taupe" dir="ltr">About the Project</span>
         <h2 class="text-2xl sm:text-3xl font-bold">درباره AI Bookverse</h2>
         <p class="text-sm sm:text-base leading-8 opacity-85 max-w-2xl mx-auto">
-          پروژه <strong>AI Bookverse</strong> پلتفرمی شخصی و مینیمال برای گردآوری و انتشار کتاب‌ها و نمایشنامه‌هایی است که با کمک هوش مصنوعی ترجمه شده و سپس توسط <strong>Amir.sh</strong> تصحیح، ویراستاری و بازنویسی می‌شوند. هدف ما ترکیب سرعت و دقت ابزارهای هوشمند با ظرافت، ریتم و روح زبان فارسی است.
+          پروژه <strong>AI Bookverse</strong> پلتفرمی شخصی و مینیمال برای گردآوری و انتشار کتاب‌ها و نمایشنامه‌هایی است که با کمک هوش مصنوعی ترجمه شده و سپس توسط <strong>Amir.sh</strong> تصحیح، ویراستاری و بازنویسی می‌شوند. دسترسی به آثار به‌صورت مستقیم از طریق فایل PDF انجام می‌گیرد.
         </p>
         <div class="pt-4 flex flex-wrap justify-center gap-6 text-xs text-taupe border-t border-taupe/20 max-w-lg mx-auto">
           <span>ترجمه اولیه: هوش مصنوعی</span>
           <span>•</span>
           <span>تصحیح و بازنویسی: Amir.sh</span>
           <span>•</span>
-          <span>ذخیره‌سازی محلی آثار جدید</span>
+          <span>انتشار مستقیم PDF</span>
         </div>
       </div>
     </section>
@@ -340,13 +312,11 @@
         </button>
       </div>
 
-      <div id="detailContent" class="p-6 overflow-y-auto space-y-6">
-        <!-- با جاوااسکریپت پر می‌شود -->
-      </div>
+      <div id="detailContent" class="p-6 overflow-y-auto space-y-6"></div>
     </div>
   </div>
 
-  <!-- مودال افزودن اثر جدید (پنل نشر) -->
+  <!-- مودال افزودن اثر جدید -->
   <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4">
     <div class="modal-surface w-full max-w-2xl rounded-2xl bg-cream text-obsidian border border-taupe/30 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col fade-in">
       <div class="flex items-center justify-between px-6 py-4 border-b border-taupe/20 bg-obsidian text-cream">
@@ -407,16 +377,16 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1.5">خلاصه و معرفی کوتاه *</label>
-          <textarea id="fSummary" rows="2" required placeholder="توضیح کوتاهی درباره موضوع اثر..."
-            class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian"></textarea>
+          <label class="block text-xs font-semibold mb-1.5">مسیر یا نام فایل PDF در مخزن *</label>
+          <input id="fPdfUrl" type="text" dir="ltr" required value="./the-dumb-waiter.pdf" placeholder="./new-play.pdf"
+            class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
+          <p class="text-[11px] text-taupe mt-1">فایل PDF را در ریشه مخزن گیت‌هاب آپلود کرده و نام آن را این‌جا بنویسید.</p>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1.5">متن اثر (برای مطالعه آنلاین) *</label>
-          <textarea id="fContent" rows="7" required placeholder="هر خط که با «نام شخصیت:» شروع شود، در محیط مطالعه به‌صورت خودکار بولد نمایش داده می‌شود."
-            class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm leading-7 focus:outline-none focus:border-obsidian"></textarea>
-          <p class="text-[11px] text-taupe mt-1">راهنما: خطوطی مانند <strong>بن: کاو!</strong> به‌صورت خودکار نام شخصیت را بولد می‌کنند.</p>
+          <label class="block text-xs font-semibold mb-1.5">خلاصه و معرفی کوتاه *</label>
+          <textarea id="fSummary" rows="3" required placeholder="توضیح کوتاهی درباره موضوع اثر..."
+            class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian"></textarea>
         </div>
 
         <div class="flex items-center justify-end gap-3 pt-3 border-t border-taupe/20">
@@ -433,61 +403,12 @@
     </div>
   </div>
 
-  <!-- محیط مطالعه آنلاین تمام‌صفحه (Reader) -->
-  <div id="readerOverlay" class="fixed inset-0 z-50 hidden flex-col bg-cream text-obsidian transition-colors duration-300">
-    <!-- نوار ابزار مطالعه -->
-    <div id="readerHeader" class="h-16 border-b border-taupe/25 px-4 sm:px-6 flex items-center justify-between gap-3 bg-ivory/90 backdrop-blur-md">
-      <button type="button" onclick="closeReader()"
-        class="flex items-center gap-2 text-xs sm:text-sm font-medium hover:text-taupe transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-        </svg>
-        <span>بازگشت به کتابخانه</span>
-      </button>
-
-      <div class="text-center hidden sm:block">
-        <div id="readerTitleFa" class="text-sm font-bold">بالابر غذا</div>
-        <div id="readerMetaTop" class="text-[11px] text-taupe">هارولد پینتر • ترجمه: open ai • بازنویسی: Amir.sh</div>
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button type="button" onclick="adjustFontSize(-1)" class="w-8 h-8 rounded-lg border border-taupe/35 text-xs font-bold hover:bg-taupe/15 transition" title="کوچک کردن فونت">A-</button>
-        <button type="button" onclick="adjustFontSize(1)" class="w-8 h-8 rounded-lg border border-taupe/35 text-xs font-bold hover:bg-taupe/15 transition" title="بزرگ کردن فونت">A+</button>
-        <button type="button" id="readerThemeBtn" onclick="toggleReaderTheme()" class="px-3 h-8 rounded-lg border border-taupe/35 text-xs hover:bg-taupe/15 transition">
-          حالت شب
-        </button>
-      </div>
-    </div>
-
-    <!-- بدنه متن -->
-    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-10 sm:py-14">
-      <article class="max-w-2xl mx-auto">
-        <header class="text-center pb-8 mb-8 border-b border-taupe/25 space-y-2">
-          <div id="readerCategory" class="text-[11px] tracking-widest text-taupe">نمایشنامه</div>
-          <h1 id="readerMainTitle" class="text-3xl sm:text-4xl font-bold">بالابر غذا</h1>
-          <div id="readerEnglishTitle" class="font-serif italic text-base text-taupe" dir="ltr">The Dumb Waiter</div>
-          <div id="readerCredits" class="text-xs text-taupe pt-3 leading-6"></div>
-        </header>
-
-        <div id="readerBody" class="space-y-4 text-justify" style="font-size: 16px;">
-          <!-- متن اثر با قالب‌بندی دیالوگ‌ها اینجا رندر می‌شود -->
-        </div>
-
-        <footer class="mt-14 pt-6 border-t border-taupe/25 text-center text-xs text-taupe">
-          منتشرشده در <span class="font-serif" dir="ltr">AI Bookverse</span>
-        </footer>
-      </article>
-    </div>
-  </div>
-
-  <!-- پیام اعلان (Toast) بدون استفاده از alert() -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-6 z-[60] hidden px-5 py-3 rounded-xl bg-obsidian text-cream border border-gold/40 shadow-xl text-sm fade-in"></div>
 
   <script>
-    // کلید ذخیره‌سازی محلی
-    const STORAGE_KEY = 'ai_bookverse_custom_works_v1';
+    const STORAGE_KEY = 'ai_bookverse_custom_works_v2';
 
-    // اثر پیش‌فرض برگرفته از نمایشنامه ارسالی کاربر
     const DEFAULT_WORKS = [
       {
         id: 'dumb-waiter',
@@ -499,64 +420,15 @@
         editor: 'Amir.sh',
         category: 'نمایشنامه',
         pdfUrl: './the-dumb-waiter.pdf',
+        downloadName: 'بالابر-غذا-هارولد-پینتر.pdf',
         premiereNote: 'نخستین اجرا: ۲۱ ژانویه ۱۹۶۰ در باشگاه تئاتر همپستد (بن: نیکلاس سلبی، گاس: جورج تووی)؛ ۸ مارس ۱۹۶۰ در تئاتر رویال کورت.',
-        summary: 'نمایشنامه‌ای تک‌پرده‌ای و پرکشش از هارولد پینتر درباره دو قاتل حرفه‌ای به نام‌های بن و گاس که در زیرزمینی بی‌پنجره منتظر دستور مأموریت بعدی هستند؛ اما دریچه بالابر غذا شروع به فرستادن سفارش‌های عجیب می‌کند.',
-        content: `اشخاص نمایش
-بن — نیکلاس سلبی
-گاس — جورج تووی
-
-صحنه: اتاقی در زیرزمین. دو تخت که به دیوار انتهایی چسبیده‌اند. میان دو تخت، دریچه‌ای برای تحویل غذا قرار دارد که بسته است. درِ آشپزخانه و دست‌شویی در سمت چپ و درِ راهرو در سمت راست قرار دارد.
-
-بن روی تخت سمت چپ دراز کشیده و مشغول خواندن روزنامه است. گاس روی تخت سمت راست نشسته و به‌سختی بند کفش‌هایش را می‌بندد. هر دو پیراهن و شلوار پوشیده‌اند و بند شلوار به تن دارند.
-
-سکوت.
-
-گاس بند کفش‌هایش را می‌بندد، بلند می‌شود، خمیازه می‌کشد و آهسته به‌سوی درِ سمت چپ راه می‌افتد. می‌ایستد، به پایین نگاه می‌کند و پایش را تکان می‌دهد. بن روزنامه‌اش را پایین می‌آورد و او را تماشا می‌کند. گاس زانو می‌زند، بند کفشش را باز می‌کند و به‌آرامی کفش را از پایش درمی‌آورد. داخل آن را نگاه می‌کند و یک قوطی کبریت له‌شده بیرون می‌آورد. قوطی را تکان می‌دهد و وارسی می‌کند.
-
-سکوت.
-
-صدای کشیده شدن زنجیر سیفون دست‌شویی، دو بار از خارج صحنه در سمت چپ شنیده می‌شود، اما سیفون عمل نمی‌کند.
-
-بن روزنامه را محکم پایین می‌کوبد.
-بن: کاو!
-روزنامه را برمی‌دارد.
-بن: این یکی رو ببین! گوش کن ببین چی نوشته!
-به روزنامه اشاره می‌کند.
-بن: مردی هشتادوهفت‌ساله می‌خواست از خیابان عبور کند. اما ترافیک خیلی سنگین بود، می‌فهمی؟ نمی‌دانست چطور می‌تواند از میان ماشین‌ها رد شود. برای همین، از زیر یک کامیون خزید و رد شد.
-گاس: چی کار کرد؟
-بن: از زیر یک کامیون خزید و رد شد. کامیونی که متوقف بود.
-گاس: نه؟! (با ناباوری)
-بن: کامیون راه افتاد و از روی او رد شد.
-گاس: ادامه بده! (بگو ببینم!)
-بن: همین چیزی است که اینجا نوشته شده.
-گاس: برو بابا! (باورم نمی‌شه!)
-بن: واقعاً آدم را به حال تهوع می‌اندازد، نه؟
-گاس: چه کسی به او پیشنهاد داد همچین کاری بکند؟
-بن: مردی هشتادوهفت‌ساله که از زیر یک کامیون می‌خزد و رد می‌شود!
-گاس: باورکردنی نیست.
-بن: اینجا، به‌روشنی و با حروف سیاه روی کاغذ سفید نوشته شده.
-گاس: حیرت‌آوره!
-
-سکوت.
-
-گاس دوباره وارد صحنه می‌شود.
-گاس: می‌خواهم چیزی از تو بپرسم.
-بن: آن بیرون چه کار می‌کردی؟
-گاس: خب، من فقط داشتم...
-بن: پس چای چی شد؟
-گاس: الان می‌خواهم درستش کنم.
-بن: خب، پس برو درستش کن.
-گاس: بله، همین کار را می‌کنم.`
+        summary: 'نمایشنامه‌ای تک‌پرده‌ای و پرکشش از هارولد پینتر درباره دو قاتل حرفه‌ای به نام‌های بن و گاس که در زیرزمینی بی‌پنجره منتظر دستور مأموریت بعدی هستند؛ اما دریچه بالابر غذا شروع به فرستادن سفارش‌های عجیب می‌کند.'
       }
     ];
 
     const CATEGORIES = ['همه', 'نمایشنامه', 'داستان کوتاه', 'رمان', 'مقاله'];
     let activeCategory = 'همه';
-    let currentReaderFontSize = 16;
-    let readerDark = false;
-    let pendingDeleteId = null;
 
-    // بارگذاری آثار ذخیره‌شده
     function loadWorks() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -584,7 +456,14 @@
       setTimeout(() => toast.classList.add('hidden'), 3000);
     }
 
-    // رندر فیلترهای دسته‌بندی
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function renderCategories() {
       const container = document.getElementById('categoryFilters');
       container.innerHTML = '';
@@ -605,7 +484,6 @@
       });
     }
 
-    // رندر کارت‌های کتابخانه
     function renderBooks() {
       const grid = document.getElementById('booksGrid');
       const emptyState = document.getElementById('emptyState');
@@ -635,10 +513,12 @@
         const card = document.createElement('div');
         card.className = 'surface-card bg-white/75 rounded-2xl paper-border p-5 flex flex-col justify-between hover:border-taupe/60 hover:-translate-y-0.5 transition duration-200 fade-in';
 
+        const safePdf = escapeHtml(work.pdfUrl || './the-dumb-waiter.pdf');
+        const safeDownloadName = escapeHtml(work.downloadName || (work.titleFa + '.pdf'));
+
         card.innerHTML = `
           <div>
             <div class="flex gap-4">
-              <!-- جلد تایپوگرافیک سیاه و کرمی -->
               <div class="w-24 h-36 shrink-0 rounded-lg bg-obsidian text-cream p-2.5 flex flex-col justify-between book-cover-spine border border-gold/30">
                 <div class="text-[8px] text-gold text-center truncate">${escapeHtml(work.author)}</div>
                 <div class="text-center">
@@ -648,7 +528,6 @@
                 <div class="text-[7px] text-center text-cream/60 border-t border-gold/25 pt-1">AI Bookverse</div>
               </div>
 
-              <!-- اطلاعات متنی -->
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-ivory text-obsidian border border-taupe/25 font-medium">${escapeHtml(work.category)}</span>
@@ -665,10 +544,10 @@
           </div>
 
           <div class="flex items-center gap-2 mt-5 pt-4 border-t border-taupe/20">
-            <button type="button" onclick="openReader('${work.id}')"
-              class="flex-1 py-2 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-xs font-semibold transition">
-              مطالعه آنلاین
-            </button>
+            <a href="${safePdf}" download="${safeDownloadName}"
+              class="flex-1 py-2 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-xs font-semibold transition text-center">
+              دانلود PDF
+            </a>
             <button type="button" onclick="openDetail('${work.id}')"
               class="px-4 py-2 rounded-lg border border-taupe/35 hover:bg-taupe/10 text-xs transition">
               جزئیات
@@ -679,20 +558,12 @@
       });
     }
 
-    // جلوگیری از XSS
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // باز کردن جزئیات اثر
     function openDetail(id) {
       const work = loadWorks().find(w => w.id === id);
       if (!work) return;
-      pendingDeleteId = null;
+
+      const safePdf = escapeHtml(work.pdfUrl || './the-dumb-waiter.pdf');
+      const safeDownloadName = escapeHtml(work.downloadName || (work.titleFa + '.pdf'));
 
       const content = document.getElementById('detailContent');
       content.innerHTML = `
@@ -736,21 +607,18 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-taupe/20">
           <div class="flex flex-wrap items-center gap-2.5">
-            <button type="button" onclick="closeDetail(); openReader('${work.id}');"
-              class="px-6 py-2.5 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-xs font-semibold transition">
-              شروع مطالعه آنلاین
-            </button>
-
-            ${work.pdfUrl ? `
-              <a id="pdfDownloadLink" href="${escapeHtml(work.pdfUrl)}" download="بالابر-غذا-هارولد-پینتر.pdf"
-                class="px-4 py-2.5 rounded-lg border border-taupe/45 hover:bg-taupe/10 text-xs font-medium transition inline-flex items-center gap-1.5">
-                <span>دانلود PDF</span>
-              </a>
-              <label class="px-3.5 py-2.5 rounded-lg border border-dashed border-taupe/40 hover:border-obsidian text-[11px] text-taupe cursor-pointer transition">
-                <span>تست فایل محلی</span>
-                <input type="file" accept="application/pdf" class="hidden" onchange="attachLocalPdf(this)" />
-              </label>
-            ` : ''}
+            <a href="${safePdf}" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-xs font-semibold transition">
+              باز کردن PDF
+            </a>
+            <a id="pdfDownloadLink" href="${safePdf}" download="${safeDownloadName}"
+              class="px-4 py-2.5 rounded-lg border border-taupe/45 hover:bg-taupe/10 text-xs font-medium transition inline-flex items-center gap-1.5">
+              <span>دانلود PDF</span>
+            </a>
+            <label class="px-3.5 py-2.5 rounded-lg border border-dashed border-taupe/40 hover:border-obsidian text-[11px] text-taupe cursor-pointer transition">
+              <span>تست فایل محلی</span>
+              <input type="file" accept="application/pdf" class="hidden" onchange="attachLocalPdf(this)" />
+            </label>
           </div>
 
           ${!work.isDefault ? `
@@ -763,11 +631,9 @@
           ` : `<span class="text-[11px] text-taupe">اثر پیش‌فرض کتابخانه</span>`}
         </div>
 
-        ${work.pdfUrl ? `
-          <p class="text-[11px] text-taupe leading-6 pt-1">
-            یادداشت انتشار: فایل <code dir="ltr">the-dumb-waiter.pdf</code> را دقیقاً کنار <code dir="ltr">index.html</code> در مخزن گیت‌هاب قرار دهید تا دکمه «دانلود PDF» برای همه فعال شود. برای تست آفلاین بدون سرور، از «تست فایل محلی» استفاده کنید.
-          </p>
-        ` : ''}
+        <p class="text-[11px] text-taupe leading-6 pt-1">
+          فایل <code dir="ltr">${safePdf}</code> باید در ریشه مخزن گیت‌هاب کنار <code dir="ltr">index.html</code> قرار داشته باشد.
+        </p>
       `;
 
       const modal = document.getElementById('detailModal');
@@ -811,89 +677,6 @@
       modal.classList.remove('flex');
     }
 
-    // باز کردن محیط مطالعه با بولد کردن خودکار نام شخصیت‌ها
-    function openReader(id) {
-      const work = loadWorks().find(w => w.id === id);
-      if (!work) return;
-
-      document.getElementById('readerTitleFa').textContent = work.titleFa;
-      document.getElementById('readerMetaTop').textContent = `${work.author} • ترجمه: ${work.translator || 'open ai'} • بازنویسی: ${work.editor || 'Amir.sh'}`;
-      document.getElementById('readerCategory').textContent = work.category;
-      document.getElementById('readerMainTitle').textContent = work.titleFa;
-      document.getElementById('readerEnglishTitle').textContent = work.titleEn || '';
-      document.getElementById('readerCredits').innerHTML = `نوشته <strong>${escapeHtml(work.author)}</strong> &nbsp;|&nbsp; ترجمه: ${escapeHtml(work.translator || 'open ai')} &nbsp;|&nbsp; تصحیح و بازنویسی: <strong>${escapeHtml(work.editor || 'Amir.sh')}</strong>`;
-
-      const bodyEl = document.getElementById('readerBody');
-      bodyEl.innerHTML = '';
-
-      const lines = (work.content || '').split('\n');
-      lines.forEach(rawLine => {
-        const line = rawLine.trim();
-        if (!line) {
-          const spacer = document.createElement('div');
-          spacer.className = 'h-2';
-          bodyEl.appendChild(spacer);
-          return;
-        }
-
-        const p = document.createElement('p');
-        // تشخیص خطوط دیالوگ که با "نام شخصیت:" شروع می‌شوند
-        const dialogueMatch = line.match(/^([^:]{1,22}):\s*(.+)$/);
-        if (dialogueMatch && !line.startsWith('صحنه:')) {
-          p.className = 'reader-dialogue';
-          p.innerHTML = `<strong class="font-extrabold">${escapeHtml(dialogueMatch[1])}:</strong> ${escapeHtml(dialogueMatch[2])}`;
-        } else if (line.startsWith('صحنه:') || line === 'سکوت.' || line === 'اشخاص نمایش' || line === 'پایان.') {
-          p.className = 'reader-stage border-r-2 border-taupe/40 pr-3.5 my-3';
-          p.textContent = line;
-        } else {
-          p.className = 'leading-8';
-          p.textContent = line;
-        }
-        bodyEl.appendChild(p);
-      });
-
-      bodyEl.style.fontSize = currentReaderFontSize + 'px';
-
-      const overlay = document.getElementById('readerOverlay');
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeReader() {
-      const overlay = document.getElementById('readerOverlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function adjustFontSize(delta) {
-      currentReaderFontSize = Math.min(24, Math.max(13, currentReaderFontSize + delta));
-      document.getElementById('readerBody').style.fontSize = currentReaderFontSize + 'px';
-    }
-
-    function toggleReaderTheme() {
-      readerDark = !readerDark;
-      const overlay = document.getElementById('readerOverlay');
-      const header = document.getElementById('readerHeader');
-      const btn = document.getElementById('readerThemeBtn');
-
-      if (readerDark) {
-        overlay.classList.remove('bg-cream', 'text-obsidian');
-        overlay.classList.add('bg-obsidian', 'text-cream');
-        header.classList.remove('bg-ivory/90');
-        header.classList.add('bg-charcoal/95');
-        btn.textContent = 'حالت کرمی';
-      } else {
-        overlay.classList.add('bg-cream', 'text-obsidian');
-        overlay.classList.remove('bg-obsidian', 'text-cream');
-        header.classList.add('bg-ivory/90');
-        header.classList.remove('bg-charcoal/95');
-        btn.textContent = 'حالت شب';
-      }
-    }
-
-    // پنل افزودن اثر جدید
     function openPublish() {
       const modal = document.getElementById('publishModal');
       modal.classList.remove('hidden');
@@ -909,23 +692,25 @@
     function closeAllOverlays() {
       closeDetail();
       closePublish();
-      closeReader();
     }
 
-    // ثبت اثر جدید
     document.getElementById('publishForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      const titleFa = document.getElementById('fTitleFa').value.trim();
+      const pdfUrl = document.getElementById('fPdfUrl').value.trim() || './the-dumb-waiter.pdf';
+
       const newWork = {
         id: 'work-' + Date.now(),
         isDefault: false,
-        titleFa: document.getElementById('fTitleFa').value.trim(),
+        titleFa,
         titleEn: document.getElementById('fTitleEn').value.trim(),
         author: document.getElementById('fAuthor').value.trim(),
         category: document.getElementById('fCategory').value,
         translator: document.getElementById('fTranslator').value.trim() || 'open ai',
         editor: document.getElementById('fEditor').value.trim() || 'Amir.sh',
+        pdfUrl,
+        downloadName: `${titleFa}.pdf`,
         summary: document.getElementById('fSummary').value.trim(),
-        content: document.getElementById('fContent').value.trim(),
         premiereNote: ''
       };
 
@@ -936,6 +721,7 @@
       this.reset();
       document.getElementById('fTranslator').value = 'open ai';
       document.getElementById('fEditor').value = 'Amir.sh';
+      document.getElementById('fPdfUrl').value = './the-dumb-waiter.pdf';
 
       closePublish();
       activeCategory = 'همه';
@@ -945,7 +731,6 @@
       document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // تغییر تم اصلی سایت (کرمی / شب)
     document.getElementById('themeToggleBtn').addEventListener('click', function () {
       const isDark = document.body.classList.toggle('dark-theme');
       document.getElementById('themeLabel').textContent = isDark ? 'حالت کرمی' : 'حالت شب';
@@ -954,12 +739,10 @@
     document.getElementById('openPublishBtn').addEventListener('click', openPublish);
     document.getElementById('searchInput').addEventListener('input', renderBooks);
 
-    // بستن مودال با کلید Esc
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeAllOverlays();
     });
 
-    // مقداردهی اولیه
     renderCategories();
     renderBooks();
   </script>
