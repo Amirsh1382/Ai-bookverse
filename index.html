@@ -573,7 +573,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app = initializeApp({apiKey:'AIzaSyAp9EfXZsVXSWkEi5hR-oQssdGiMCvi8d4',authDomain:'ai-bookverse.firebaseapp.com',projectId:'ai-bookverse',appId:'1:732152141439:web:66eddfd9724dbcc77f914a'});
-const auth = getAuth(app), db = getFirestore(app), works = collection(db,'works');
+const auth = getAuth(app), db = getFirestore(app), works = collection(db,'books');
 const adminEmail = 'amirghih@gmail.com';
 const $ = id => document.getElementById(id);
 const form = $('workForm');
