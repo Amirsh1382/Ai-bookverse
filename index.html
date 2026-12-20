@@ -256,6 +256,8 @@
 
       <div class="flex flex-wrap items-center gap-2 py-6" id="categoryFilters"></div>
 
+      <div class="flex flex-wrap gap-3 mb-4"><button id="loginAdmin" class="px-4 py-2 rounded-lg border border-taupe/40 text-sm">ورود مدیر</button><button id="logoutAdmin" hidden class="px-4 py-2 rounded-lg border text-sm">خروج</button><button id="addWork" hidden class="px-4 py-2 rounded-lg bg-obsidian text-cream text-sm">افزودن اثر</button><span id="cloudStatus" class="text-xs text-taupe"></span></div>
+      <form id="workForm" hidden class="surface-card rounded-xl border border-taupe/30 p-5 mb-5 space-y-3"><input type="hidden" name="id"><div class="grid sm:grid-cols-2 gap-3" id="workFields"></div><label class="block text-sm">فایل PDF (برای اثر جدید الزامی)<input name="pdf" type="file" accept="application/pdf" class="block mt-2"></label><button class="px-4 py-2 rounded-lg bg-obsidian text-cream" type="submit">ذخیره اثر</button> <button type="button" id="cancelWork">انصراف</button></form>
       <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-2"></div>
 
       <div id="emptyState" class="hidden text-center py-16 surface-card rounded-2xl paper-border mt-4">
@@ -338,25 +340,9 @@
     const CATEGORIES = ['همه', 'نمایشنامه', 'داستان کوتاه', 'رمان', 'مقاله'];
     let activeCategory = 'همه';
 
-    function loadWorks() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (Array.isArray(saved)) {
-          return [...DEFAULT_WORKS, ...saved];
-        }
-      } catch (e) {
-        console.error('خطا در خواندن اطلاعات محلی:', e);
-      }
-      return [...DEFAULT_WORKS];
-    }
-
-    function saveCustomWorks(customWorks) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(customWorks));
-      } catch (e) {
-        console.error('خطا در ذخیره اطلاعات محلی:', e);
-      }
-    }
+    let cloudWorks = [], isAdmin = false;
+    function loadWorks() { return [...DEFAULT_WORKS, ...cloudWorks]; }
+    function pdfLink(url) { try { const u = new URL(url, location.href); return ['https:', 'http:'].includes(u.protocol) ? u.href : '#'; } catch { return '#'; } }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -422,7 +408,7 @@
         const card = document.createElement('div');
         card.className = 'surface-card bg-white/75 rounded-2xl paper-border p-5 flex flex-col justify-between hover:border-taupe/60 hover:-translate-y-0.5 transition duration-200 fade-in';
 
-        const safePdf = escapeHtml(work.pdfUrl || './the-dumb-waiter.pdf');
+        const safePdf = escapeHtml(pdfLink(work.pdfUrl || './the-dumb-waiter.pdf'));
         const safeDownloadName = escapeHtml(work.downloadName || (work.titleFa + '.pdf'));
 
         card.innerHTML = `
@@ -453,7 +439,7 @@
           </div>
 
           <div class="flex items-center gap-2 mt-5 pt-4 border-t border-taupe/20">
-            <a href="${safePdf}" download="${safeDownloadName}"
+            <a href="${safePdf}" download="${safeDownloadName}" target="_blank" rel="noopener noreferrer"
               class="flex-1 py-2 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-xs font-semibold transition text-center">
               دانلود PDF
             </a>
@@ -471,7 +457,7 @@
       const work = loadWorks().find(w => w.id === id);
       if (!work) return;
 
-      const safePdf = escapeHtml(work.pdfUrl || './the-dumb-waiter.pdf');
+      const safePdf = escapeHtml(pdfLink(work.pdfUrl || './the-dumb-waiter.pdf'));
       const safeDownloadName = escapeHtml(work.downloadName || (work.titleFa + '.pdf'));
 
       const content = document.getElementById('detailContent');
@@ -520,29 +506,22 @@
               class="px-5 py-2.5 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-xs font-semibold transition">
               باز کردن PDF
             </a>
-            <a id="pdfDownloadLink" href="${safePdf}" download="${safeDownloadName}"
+            <a id="pdfDownloadLink" href="${safePdf}" download="${safeDownloadName}" target="_blank" rel="noopener noreferrer"
               class="px-4 py-2.5 rounded-lg border border-taupe/45 hover:bg-taupe/10 text-xs font-medium transition inline-flex items-center gap-1.5">
               <span>دانلود PDF</span>
             </a>
-            <label class="px-3.5 py-2.5 rounded-lg border border-dashed border-taupe/40 hover:border-obsidian text-[11px] text-taupe cursor-pointer transition">
-              <span>تست فایل محلی</span>
-              <input type="file" accept="application/pdf" class="hidden" onchange="attachLocalPdf(this)" />
-            </label>
           </div>
 
-          ${!work.isDefault ? `
-            <div id="deleteActionWrap" class="flex items-center gap-2">
+          ${isAdmin && !work.isDefault ? `
+            <div id="deleteActionWrap" class="flex items-center gap-2"><button onclick="editCloudWork('${work.id}')" class="px-4 py-2 border rounded-lg text-xs">ویرایش</button>
               <button type="button" onclick="confirmDelete('${work.id}')"
                 class="px-4 py-2.5 rounded-lg border border-red-400/50 text-red-700 hover:bg-red-50 text-xs transition">
                 حذف اثر
               </button>
             </div>
-          ` : `<span class="text-[11px] text-taupe">اثر پیش‌فرض کتابخانه</span>`}
+          ` : ``}
         </div>
 
-        <p class="text-[11px] text-taupe leading-6 pt-1">
-          فایل <code dir="ltr">${safePdf}</code> باید در ریشه مخزن گیت‌هاب کنار <code dir="ltr">index.html</code> قرار داشته باشد.
-        </p>
       `;
 
       const modal = document.getElementById('detailModal');
@@ -561,24 +540,7 @@
       `;
     }
 
-    function deleteWork(id) {
-      const customWorks = loadWorks().filter(w => !w.isDefault && w.id !== id);
-      saveCustomWorks(customWorks);
-      closeDetail();
-      renderBooks();
-      showToast('اثر با موفقیت از کتابخانه حذف شد.');
-    }
-
-    function attachLocalPdf(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const link = document.getElementById('pdfDownloadLink');
-      if (!link) return;
-      const blobUrl = URL.createObjectURL(file);
-      link.href = blobUrl;
-      link.download = file.name;
-      showToast(`فایل محلی «${file.name}» برای تست دانلود متصل شد.`);
-    }
+    function deleteWork(id) { window.removeCloudWork(id); }
 
     function closeDetail() {
       const modal = document.getElementById('detailModal');
@@ -606,5 +568,36 @@
     renderCategories();
     renderBooks();
   </script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const app = initializeApp({apiKey:'AIzaSyAp9EfXZsVXSWkEi5hR-oQssdGiMCvi8d4',authDomain:'ai-bookverse.firebaseapp.com',projectId:'ai-bookverse',appId:'1:732152141439:web:66eddfd9724dbcc77f914a'});
+const auth = getAuth(app), db = getFirestore(app), works = collection(db,'works');
+const adminEmail = 'amirghih@gmail.com';
+const $ = id => document.getElementById(id);
+const form = $('workForm');
+const fields = {titleFa:'عنوان فارسی',titleEn:'عنوان انگلیسی',author:'نویسنده',translator:'مترجم',editor:'ویراستار',category:'دسته‌بندی',summary:'معرفی اثر',premiereNote:'یادداشت انتشار'};
+for(const [name,label] of Object.entries(fields)) {
+ const l=document.createElement('label'); l.className='block text-sm'; l.textContent=label;
+ const input=document.createElement(name==='category'?'select':name==='summary'||name==='premiereNote'?'textarea':'input'); input.name=name; input.className='input-custom block w-full border border-taupe/40 rounded-lg p-2 mt-1 bg-transparent'; input.required=['titleFa','author','category'].includes(name);
+ if(name==='category') for(const c of CATEGORIES.slice(1)) input.add(new Option(c,c));
+ l.append(input); $('workFields').append(l);
+}
+const provider=new GoogleAuthProvider(); provider.addScope('https://www.googleapis.com/auth/drive.file');
+let token=null;
+async function login(){const r=await signInWithPopup(auth,provider); token=GoogleAuthProvider.credentialFromResult(r)?.accessToken; if(r.user.email!==adminEmail||!r.user.emailVerified){token=null;await signOut(auth);throw Error('این حساب مدیر نیست.');} }
+$('loginAdmin').onclick=async()=>{try{await login();}catch(e){showToast(e.message);}};
+$('logoutAdmin').onclick=()=>{token=null;signOut(auth);};
+onAuthStateChanged(auth,u=>{isAdmin=!!u&&u.email===adminEmail&&u.emailVerified; $('loginAdmin').hidden=isAdmin;$('logoutAdmin').hidden=!isAdmin;$('addWork').hidden=!isAdmin;if(!isAdmin)form.hidden=true;closeDetail();renderBooks();});
+onSnapshot(works,snap=>{cloudWorks=snap.docs.filter(d=>/^[a-zA-Z0-9_-]+$/.test(d.id)&&d.id!=='dumb-waiter').map(d=>({...d.data(),id:d.id,isDefault:false}));$('cloudStatus').textContent='';renderBooks();},e=>{$('cloudStatus').textContent='خطا در اتصال به کتابخانه: '+e.code;});
+function openForm(w={}){if(!isAdmin)return;form.reset();for(const n of Object.keys(fields))form.elements[n].value=w[n]|| (n==='category'?'نمایشنامه':n==='editor'?'Amir.sh':n==='translator'?'open ai':'');form.elements.id.value=w.id||'';form.hidden=false;closeDetail();form.scrollIntoView({behavior:'smooth'});}
+$('addWork').onclick=()=>openForm();$('cancelWork').onclick=()=>{form.hidden=true;};
+window.editCloudWork=id=>{const w=cloudWorks.find(x=>x.id===id);if(w)openForm(w);};
+window.removeCloudWork=async id=>{if(!isAdmin||id==='dumb-waiter')return;try{await deleteDoc(doc(works,id));closeDetail();showToast('اثر حذف شد. فایل در گوگل درایو باقی می‌ماند.');}catch(e){showToast(e.message);}};
+async function driveFetch(url,options){const r=await fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});if(!r.ok){if(r.status===401)token=null;throw Error('Google Drive: '+r.status+' — '+(await r.text()).slice(0,200));}return r.json();}
+async function upload(file){if(!token)await login();if(!isAdmin && auth.currentUser?.email!==adminEmail)throw Error('دسترسی مدیر لازم است');const data=new FormData();data.append('metadata',new Blob([JSON.stringify({name:file.name,mimeType:'application/pdf'})],{type:'application/json'}));data.append('file',file);const result=await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:data});await driveFetch('https://www.googleapis.com/drive/v3/files/'+result.id+'/permissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'anyone',role:'reader'})});return {driveId:result.id,pdfUrl:'https://drive.google.com/uc?export=download&id='+result.id,downloadName:file.name};}
+form.onsubmit=async e=>{e.preventDefault();if(!isAdmin)return;const btn=form.querySelector('[type=submit]');btn.disabled=true;try{const id=form.elements.id.value||crypto.randomUUID();const old=cloudWorks.find(w=>w.id===id);const file=form.elements.pdf.files[0];if(!file&&!old)throw Error('فایل PDF را انتخاب کنید.');if(file&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('فقط PDF مجاز است.');const data={};for(const n of Object.keys(fields))data[n]=form.elements[n].value.trim();const pdf=file?await upload(file):{pdfUrl:old.pdfUrl,driveId:old.driveId||'',downloadName:old.downloadName||data.titleFa+'.pdf'};await setDoc(doc(works,id),{...data,...pdf});form.hidden=true;showToast('اثر ذخیره شد.');}catch(e){showToast(e.message);}finally{btn.disabled=false;}};
+</script>
 </body>
 </html>
