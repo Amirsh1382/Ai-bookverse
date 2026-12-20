@@ -134,11 +134,6 @@
           <span class="hidden sm:inline" id="themeLabel">حالت شب</span>
         </button>
 
-        <button id="openPublishBtn" type="button"
-          class="px-3.5 sm:px-4 py-2.5 rounded-lg bg-cream text-obsidian hover:bg-ivory font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
-          <span>+</span>
-          <span>افزودن اثر جدید</span>
-        </button>
       </div>
     </div>
   </header>
@@ -265,7 +260,7 @@
 
       <div id="emptyState" class="hidden text-center py-16 surface-card rounded-2xl paper-border mt-4">
         <p class="text-base font-medium">اثری با این مشخصات یافت نشد.</p>
-        <p class="text-sm text-taupe mt-2">می‌توانید فیلترها را تغییر دهید یا اثر جدیدی منتشر کنید.</p>
+        <p class="text-sm text-taupe mt-2">می‌توانید فیلترها را تغییر دهید.</p>
       </div>
     </section>
 
@@ -316,92 +311,6 @@
     </div>
   </div>
 
-  <!-- مودال افزودن اثر جدید -->
-  <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/75 backdrop-blur-sm p-4">
-    <div class="modal-surface w-full max-w-2xl rounded-2xl bg-cream text-obsidian border border-taupe/30 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col fade-in">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-taupe/20 bg-obsidian text-cream">
-        <div>
-          <h3 class="text-base font-bold">افزودن و انتشار اثر جدید</h3>
-          <p class="text-[11px] text-gold mt-0.5">اطلاعات اثر در مرورگر شما ذخیره شده و بلافاصله در کتابخانه نمایش داده می‌شود.</p>
-        </div>
-        <button type="button" onclick="closePublish()" class="p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="بستن">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <form id="publishForm" class="p-6 overflow-y-auto space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1.5">عنوان فارسی *</label>
-            <input id="fTitleFa" type="text" required placeholder="مثلاً: کلکسیونر"
-              class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1.5">عنوان انگلیسی</label>
-            <input id="fTitleEn" type="text" dir="ltr" placeholder="e.g. The Collector"
-              class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1.5">نویسنده اصلی *</label>
-            <input id="fAuthor" type="text" required placeholder="مثلاً: ساموئل بکت"
-              class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1.5">دسته‌بندی</label>
-            <select id="fCategory"
-              class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian">
-              <option value="نمایشنامه">نمایشنامه</option>
-              <option value="داستان کوتاه">داستان کوتاه</option>
-              <option value="رمان">رمان</option>
-              <option value="مقاله">مقاله</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold mb-1.5">مترجم</label>
-            <input id="fTranslator" type="text" value="open ai"
-              class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1.5">تصحیح و بازنویسی</label>
-            <input id="fEditor" type="text" value="Amir.sh"
-              class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">مسیر یا نام فایل PDF در مخزن *</label>
-          <input id="fPdfUrl" type="text" dir="ltr" required value="./the-dumb-waiter.pdf" placeholder="./new-play.pdf"
-            class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian" />
-          <p class="text-[11px] text-taupe mt-1">فایل PDF را در ریشه مخزن گیت‌هاب آپلود کرده و نام آن را این‌جا بنویسید.</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">خلاصه و معرفی کوتاه *</label>
-          <textarea id="fSummary" rows="3" required placeholder="توضیح کوتاهی درباره موضوع اثر..."
-            class="input-custom w-full px-3.5 py-2.5 rounded-lg bg-white/80 border border-taupe/30 text-sm focus:outline-none focus:border-obsidian"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-3 pt-3 border-t border-taupe/20">
-          <button type="button" onclick="closePublish()"
-            class="px-5 py-2.5 rounded-lg border border-taupe/35 text-sm hover:bg-taupe/10 transition">
-            انصراف
-          </button>
-          <button type="submit"
-            class="px-6 py-2.5 rounded-lg bg-obsidian text-cream hover:bg-charcoal text-sm font-semibold transition">
-            انتشار در کتابخانه
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-6 z-[60] hidden px-5 py-3 rounded-xl bg-obsidian text-cream border border-gold/40 shadow-xl text-sm fade-in"></div>
@@ -677,66 +586,17 @@
       modal.classList.remove('flex');
     }
 
-    function openPublish() {
-      const modal = document.getElementById('publishModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closePublish() {
-      const modal = document.getElementById('publishModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
 
     function closeAllOverlays() {
       closeDetail();
-      closePublish();
     }
 
-    document.getElementById('publishForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const titleFa = document.getElementById('fTitleFa').value.trim();
-      const pdfUrl = document.getElementById('fPdfUrl').value.trim() || './the-dumb-waiter.pdf';
-
-      const newWork = {
-        id: 'work-' + Date.now(),
-        isDefault: false,
-        titleFa,
-        titleEn: document.getElementById('fTitleEn').value.trim(),
-        author: document.getElementById('fAuthor').value.trim(),
-        category: document.getElementById('fCategory').value,
-        translator: document.getElementById('fTranslator').value.trim() || 'open ai',
-        editor: document.getElementById('fEditor').value.trim() || 'Amir.sh',
-        pdfUrl,
-        downloadName: `${titleFa}.pdf`,
-        summary: document.getElementById('fSummary').value.trim(),
-        premiereNote: ''
-      };
-
-      const customWorks = loadWorks().filter(w => !w.isDefault);
-      customWorks.unshift(newWork);
-      saveCustomWorks(customWorks);
-
-      this.reset();
-      document.getElementById('fTranslator').value = 'open ai';
-      document.getElementById('fEditor').value = 'Amir.sh';
-      document.getElementById('fPdfUrl').value = './the-dumb-waiter.pdf';
-
-      closePublish();
-      activeCategory = 'همه';
-      renderCategories();
-      renderBooks();
-      showToast(`اثر «${newWork.titleFa}» با موفقیت منتشر شد.`);
-      document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
-    });
 
     document.getElementById('themeToggleBtn').addEventListener('click', function () {
       const isDark = document.body.classList.toggle('dark-theme');
       document.getElementById('themeLabel').textContent = isDark ? 'حالت کرمی' : 'حالت شب';
     });
 
-    document.getElementById('openPublishBtn').addEventListener('click', openPublish);
     document.getElementById('searchInput').addEventListener('input', renderBooks);
 
     document.addEventListener('keydown', e => {
