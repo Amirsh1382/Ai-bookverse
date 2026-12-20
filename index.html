@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>AI Bookverse | کتابخانه ترجمه‌های هوشمند و بازنویسی انسانی</title>
   <!-- فونت فارسی وزیرمتن و فونت انگلیسی کلاسیک Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,6 +32,7 @@
     }
   </script>
   <style>
+    [hidden] { display: none !important; }
     html {
       scroll-behavior: smooth;
     }
@@ -348,7 +350,8 @@
         const list = await r.json();
         if (!Array.isArray(list)) throw Error('invalid catalog');
         if (!isAdmin) {
-          cloudWorks = list.filter(w => w && /^[a-zA-Z0-9_-]+$/.test(w.id) && w.id !== 'dumb-waiter' && typeof w.titleFa === 'string' && typeof w.author === 'string').map(w=>({...w,isDefault:false}));
+          cloudWorks = list.filter(w => w && typeof w.id === 'string' && /^[a-zA-Z0-9_-]+$/.test(w.id) && w.id !== 'dumb-waiter' && typeof w.titleFa === 'string' && typeof w.author === 'string').map(w=>({...Object.fromEntries(Object.entries(w).filter(([k,v])=>typeof v==='string')),isDefault:false}));
+          document.getElementById('cloudStatus').textContent='';
           renderBooks();
         }
       } catch(e) { if (!isAdmin) document.getElementById('cloudStatus').textContent='فهرست تکمیلی هنوز منتشر نشده یا در دسترس نیست.'; }
@@ -581,15 +584,29 @@
     renderBooks();
     loadPublicCatalog();
   </script>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import { getFirestore, collection, doc, setDoc, deleteDoc, getDocsFromServer } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+<script>
+let adminInitPromise;
+document.getElementById('loginAdmin').onclick = async function () {
+  const btn = this;
+  btn.disabled = true;
+  try {
+    if (!adminInitPromise) adminInitPromise = initAdmin().catch(e => { adminInitPromise = null; throw e; });
+    await adminInitPromise;
+    await window.performAdminLogin();
+  } catch(e) { showToast('ورود مدیر ناموفق: ' + e.message); }
+  finally { btn.disabled = false; }
+};
+async function initAdmin() {
+
+const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js');
+const { getAuth, setPersistence, inMemoryPersistence, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+const { getFirestore, collection, doc, setDoc, deleteDoc, getDocsFromServer } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
 const app = initializeApp({apiKey:'AIzaSyAp9EfXZsVXSWkEi5hR-oQssdGiMCvi8d4',authDomain:'ai-bookverse.firebaseapp.com',projectId:'ai-bookverse',appId:'1:732152141439:web:66eddfd9724dbcc77f914a'});
 const auth = getAuth(app), db = getFirestore(app), works = collection(db,'books');
+await setPersistence(auth, inMemoryPersistence);
 const adminEmail = 'amirghih@gmail.com';
 const $ = id => document.getElementById(id);
-const form = $('workForm');
+const form = $('workForm'); $('workFields').replaceChildren();
 const fields = {titleFa:'عنوان فارسی',titleEn:'عنوان انگلیسی',author:'نویسنده',translator:'مترجم',editor:'ویراستار',category:'دسته‌بندی',summary:'معرفی اثر',premiereNote:'یادداشت انتشار'};
 for(const [name,label] of Object.entries(fields)) {
  const l=document.createElement('label'); l.className='block text-sm'; l.textContent=label;
@@ -600,9 +617,9 @@ for(const [name,label] of Object.entries(fields)) {
 const provider=new GoogleAuthProvider(); provider.addScope('https://www.googleapis.com/auth/drive.file');
 let token=null;
 async function login(){const r=await signInWithPopup(auth,provider); token=GoogleAuthProvider.credentialFromResult(r)?.accessToken; if(r.user.email!==adminEmail||!r.user.emailVerified){token=null;await signOut(auth);throw Error('این حساب مدیر نیست.');} }
-$('loginAdmin').onclick=async()=>{try{await login();}catch(e){showToast(e.message);}};
+window.performAdminLogin=login;
 $('logoutAdmin').onclick=()=>{token=null;signOut(auth);};
-onAuthStateChanged(auth,async u=>{isAdmin=!!u&&u.email===adminEmail&&u.emailVerified; $('loginAdmin').hidden=isAdmin;$('logoutAdmin').hidden=!isAdmin;$('addWork').hidden=!isAdmin;if(!isAdmin)form.hidden=true;closeDetail();$('publishCatalog').hidden=!isAdmin;adminReady=false;if(isAdmin){try{await refreshAdmin();}catch(e){showToast(e.message);}}else{githubToken=null;cloudWorks=[];await loadPublicCatalog();}renderBooks();});
+onAuthStateChanged(auth,async u=>{isAdmin=!!u&&u.email===adminEmail&&u.emailVerified; $('loginAdmin').hidden=isAdmin;$('logoutAdmin').hidden=!isAdmin;$('addWork').hidden=!isAdmin;if(!isAdmin)form.hidden=true;closeDetail();$('publishCatalog').hidden=!isAdmin;adminReady=false;if(isAdmin){try{await refreshAdmin();$('cloudStatus').textContent='';}catch(e){showToast(e.message);}}else{githubToken=null;await loadPublicCatalog();}renderBooks();});
 let githubToken = null;
 let catalogBusy = false;
 let adminReady = false;
@@ -643,6 +660,8 @@ window.removeCloudWork=async id=>{if(!isAdmin||id==='dumb-waiter')return;if(cata
 async function driveFetch(url,options){const r=await fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});if(!r.ok){if(r.status===401)token=null;throw Error('Google Drive: '+r.status+' — '+(await r.text()).slice(0,200));}return r.json();}
 async function upload(file){if(!token)await login();if(!isAdmin && auth.currentUser?.email!==adminEmail)throw Error('دسترسی مدیر لازم است');const data=new FormData();data.append('metadata',new Blob([JSON.stringify({name:file.name,mimeType:'application/pdf'})],{type:'application/json'}));data.append('file',file);const result=await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',body:data});await driveFetch('https://www.googleapis.com/drive/v3/files/'+result.id+'/permissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'anyone',role:'reader'})});return {driveId:result.id,pdfUrl:'https://drive.google.com/uc?export=download&id='+result.id,downloadName:file.name};}
 form.onsubmit=async e=>{e.preventDefault();if(!isAdmin||!adminReady||catalogBusy)return;catalogBusy=true;const btn=form.querySelector('[type=submit]');btn.disabled=true;try{requireGithub();const id=form.elements.id.value||crypto.randomUUID();const old=cloudWorks.find(w=>w.id===id);const file=form.elements.pdf.files[0];if(!file&&!old)throw Error('فایل PDF را انتخاب کنید.');if(file&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('فقط PDF مجاز است.');const data={};for(const n of Object.keys(fields))data[n]=form.elements[n].value.trim();const pdf=file?await upload(file):{pdfUrl:old.pdfUrl,driveId:old.driveId||'',downloadName:old.downloadName||data.titleFa+'.pdf'};await setDoc(doc(works,id),{...data,...pdf});form.hidden=true;await publishCatalog();showToast('اثر ذخیره و فهرست منتشر شد.');}catch(e){showToast(e.message);}finally{btn.disabled=false;catalogBusy=false;}};
+
+}
 </script>
 </body>
 </html>
